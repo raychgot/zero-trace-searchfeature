@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uvx --version:*)",
+      "Bash(curl:*)",
+      "Bash(sh:*)",
+      "Bash(source:*)",
+      "Bash(export PATH=\"/Users/rachel/.local/bin:$PATH\")"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "nanobanana"
+  ],
+  "enableAllProjectMcpServers": true
+}

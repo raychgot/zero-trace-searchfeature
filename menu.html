@@ -31,6 +31,19 @@
 
     <section class="full-menu">
         <div class="container">
+            <div class="menu-search">
+                <label for="menu-search-input" class="menu-search-label">Search the menu</label>
+                <input
+                    type="search"
+                    id="menu-search-input"
+                    class="menu-search-input"
+                    placeholder="Search dishes, ingredients..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <p id="menu-no-results" class="menu-no-results" role="status" style="display: none;">No dishes found. Try a different search.</p>
+
             <div class="menu-section">
                 <h3>Starters</h3>
                 <div class="menu-grid">
@@ -315,6 +328,26 @@
         function toggleMenu() {
             document.getElementById('nav-menu').classList.toggle('active');
         }
+
+        document.getElementById('menu-search-input').addEventListener('input', function () {
+            const term = this.value.trim().toLowerCase();
+            document.querySelectorAll('.menu-card').forEach(function (card) {
+                const name = card.querySelector('h4').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                card.style.display = (name.includes(term) || description.includes(term)) ? '' : 'none';
+            });
+
+            var anySectionVisible = false;
+            document.querySelectorAll('.menu-section').forEach(function (section) {
+                const anyVisible = Array.from(section.querySelectorAll('.menu-card')).some(function (card) {
+                    return card.style.display !== 'none';
+                });
+                section.style.display = anyVisible ? '' : 'none';
+                if (anyVisible) anySectionVisible = true;
+            });
+
+            document.getElementById('menu-no-results').style.display = anySectionVisible ? 'none' : '';
+        });
     </script>
 </body>
 </html>
